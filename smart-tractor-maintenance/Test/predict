@@ -1,0 +1,21 @@
+if st.button("Predict"):
+    data = {
+        "Air temperature [K]": air_temp,
+        "Process temperature [K]": process_temp,
+        "Rotational speed [rpm]": rpm,
+        "Torque [Nm]": torque,
+        "Tool wear [min]": wear,
+        "Type": machine_type
+    }
+
+    try:
+        res = requests.post("http://127.0.0.1:8000/predict", json=data)
+        result = res.json()
+
+        if result["prediction"] == 1:
+            st.error("⚠️ High Risk of Machine Failure!")
+        else:
+            st.success("✅ Machine is Healthy")
+
+    except:
+        st.error("❌ API not connected")
